@@ -1,7 +1,5 @@
 # Chess Openings
 
-[English](README.md) | [简体中文](README.zh-CN.md)
-
 Quickly search chess openings in Raycast by **ECO code, name, or moves**, and step through each line on an interactive board.
 
 ## Search
