@@ -6,12 +6,14 @@
   "icon": "extension-icon.png",
   "author": "SilentMoonset",
   "categories": [
+    "Data",
     "Productivity",
     "Fun"
   ],
   "license": "MIT",
   "platforms": [
-    "macOS"
+    "macOS",
+    "Windows"
   ],
   "commands": [
     {
