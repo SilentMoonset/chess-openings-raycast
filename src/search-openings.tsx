@@ -6,6 +6,7 @@ import { loadOpenings } from "./data/loader";
 import { searchOpenings } from "./data/search";
 import OpeningDetail from "./opening-detail";
 import type { BoardTheme, Opening, Orientation } from "./types";
+import { mod } from "./shortcuts";
 
 const CATEGORIES: Record<string, string> = {
   A: "A · Flank & Irregular Openings",
@@ -100,7 +101,7 @@ function OpeningItem({ opening: o, selected, theme, orientation, dark }: ItemPro
             icon={Icon.Eye}
             target={<OpeningDetail opening={o} theme={theme} orientation={orientation} />}
           />
-          <Action.CopyToClipboard title="Copy PGN" content={o.pgn} shortcut={{ modifiers: ["cmd"], key: "c" }} />
+          <Action.CopyToClipboard title="Copy PGN" content={o.pgn} shortcut={mod("c")} />
           <Action.CopyToClipboard
             title="Copy Opening Name"
             content={o.name}
@@ -110,7 +111,7 @@ function OpeningItem({ opening: o, selected, theme, orientation, dark }: ItemPro
           <Action.OpenInBrowser
             title="Analyze on Lichess"
             url={`https://lichess.org/analysis/pgn/${o.moves.join("_")}`}
-            shortcut={{ modifiers: ["cmd"], key: "l" }}
+            shortcut={mod("l")}
           />
         </ActionPanel>
       }

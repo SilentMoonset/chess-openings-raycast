@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { boardMarkdown } from "./chess/board-svg";
 import { buildPositions, plyLabel } from "./chess/replay";
 import type { BoardTheme, Opening, Orientation } from "./types";
+import { mod } from "./shortcuts";
 
 interface Props {
   opening: Opening;
@@ -78,33 +79,25 @@ export default function OpeningDetail({ opening, theme, orientation: initialOrie
             <Action
               title="Go to Start"
               icon={Icon.ArrowLeftCircle}
-              shortcut={{ modifiers: ["cmd"], key: "arrowLeft" }}
+              shortcut={mod("arrowLeft")}
               onAction={() => go(0)}
             />
             <Action
               title="Go to End"
               icon={Icon.ArrowRightCircle}
-              shortcut={{ modifiers: ["cmd"], key: "arrowRight" }}
+              shortcut={mod("arrowRight")}
               onAction={() => go(last)}
             />
             <Action
               title="Flip Board"
               icon={Icon.Switch}
-              shortcut={{ modifiers: ["cmd"], key: "f" }}
+              shortcut={mod("f")}
               onAction={() => setOrientation((o) => (o === "white" ? "black" : "white"))}
             />
           </ActionPanel.Section>
           <ActionPanel.Section title="Open & Copy">
-            <Action.OpenInBrowser
-              title="Analyze Position on Lichess"
-              url={lichessFen(pos.fen)}
-              shortcut={{ modifiers: ["cmd"], key: "l" }}
-            />
-            <Action.CopyToClipboard
-              title="Copy PGN"
-              content={opening.pgn}
-              shortcut={{ modifiers: ["cmd"], key: "c" }}
-            />
+            <Action.OpenInBrowser title="Analyze Position on Lichess" url={lichessFen(pos.fen)} shortcut={mod("l")} />
+            <Action.CopyToClipboard title="Copy PGN" content={opening.pgn} shortcut={mod("c")} />
             <Action.CopyToClipboard
               title="Copy Current FEN"
               content={pos.fen}
